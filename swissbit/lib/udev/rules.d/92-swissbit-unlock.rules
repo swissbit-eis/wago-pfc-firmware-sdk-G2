@@ -1,0 +1,10 @@
+KERNEL=="mmcblk[0-9]*", ENV{SUBSYSTEM}=="block", GOTO="swissbit_unlock"
+
+GOTO="swissbit_unlock_end"
+
+LABEL="swissbit_unlock"
+
+ACTION=="add", RUN+="/usr/local/bin/swissbit_wrapper"
+
+#Exit
+LABEL="swissbit_unlock_end"

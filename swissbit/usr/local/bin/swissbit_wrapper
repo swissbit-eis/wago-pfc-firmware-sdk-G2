@@ -1,0 +1,7 @@
+#!/bin/sh
+/usr/local/bin/swissbit-secure-boot-unlock -S -v >> /var/log/swissbit.log 2>&1
+
+if [ $? -ne 0]; then
+    echo "swissbit-secure-boot-unlock: Authentication failed"
+    exit 1
+fi
